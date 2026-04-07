@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperium Fitness Center | Gimnasio Premium en Santa Cruz</title>
+    <meta name="description" content="Entrena en Imperium Fitness Center, un gimnasio moderno equipado con máquinas Technogym, área de boxeo, sauna y duchas en Santa Cruz de la Sierra.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES Y RESET (PALETA CORREGIDA AL AMARILLO GYM) --- */
+        :root {
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --text-light: #ffffff;
+            --text-dark: #000000;
+            --text-muted: #b0b0b0;
+            
+            /* EL AMARILLO CARACTERÍSTICO */
+            --accent: #FFD700; /* Amarillo vibrante/deportivo */
+            --accent-hover: #E6C200; /* Amarillo un poco más oscuro para cuando pasas el mouse */
+            --highlight-white: #ffffff;
+            
+            --font-heading: 'Bebas Neue', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- BOTONES Y CTAS --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--text-dark); /* Letra negra para que resalte en el amarillo */
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4); /* Sombra amarilla */
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent); /* Borde y texto amarillo */
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: var(--text-dark);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--accent); /* Subtítulos en amarillo */
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        section {
+            padding: 80px 5%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- HEADER / NAVBAR --- */
+        header {
+            background-color: rgba(15, 15, 15, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent); /* "FITNESS" en amarillo */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920&auto=format&fit=crop') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 5.5rem;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--text-muted);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* --- SOBRE NOSOTROS --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: 8px;
+            box-shadow: -15px 15px 0px var(--accent); /* Sombra amarilla */
+        }
+
+        .about-text h2 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        /* --- ZONAS Y SERVICIOS --- */
+        .services-bg {
+            background-color: var(--bg-card);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-dark);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            border-color: var(--accent); /* Borde se pone amarillo al pasar el mouse */
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent); /* Iconos amarillos */
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- PLANES Y PRECIOS --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .pricing-card {
+            background-color: var(--bg-card);
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--accent);
+        }
+
+        .pricing-card.popular::before {
+            content: 'Más Elegido';
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: var(--accent); /* Banda amarilla */
+            color: var(--text-dark);
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .pricing-card h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--highlight-white);
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            margin-bottom: 10px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- TESTIMONIOS --- */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent); /* Borde lateral amarillo */
+        }
+
+        .stars {
+            color: var(--accent); /* Estrellas amarillas */
+            margin-bottom: 15px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--highlight-white);
+        }
+
+        /* --- CONTACTO Y FOOTER --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info div {
+            margin-bottom: 30px;
+        }
+
+        .contact-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--accent); /* Títulos en amarillo */
+            font-family: var(--font-heading);
+            letter-spacing: 1px;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        footer {
+            background-color: #050505;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #222;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero-btns { flex-direction: column; }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: rgba(15, 15, 15, 0.98);
+                text-align: center;
+                padding: 20px 0;
+                border-bottom: 1px solid #333;
+            }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">IMPERIUM <span>FITNESS</span></a>
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#zonas">Instalaciones</a></li>
+                <li><a href="#precios">Planes</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>IMPERIUM FITNESS CENTER<br>SANTA CRUZ</h1>
+            <p>Tu hogar para entrenar duro y vivir mejor. Un espacio moderno con máquinas Technogym, sauna, área de boxeo y el mejor ambiente para superar tus límites.</p>
+            <div class="hero-btns">
+                <a href="https://wa.me/59174160936?text=Hola,%20quiero%20informaci%C3%B3n%20sobre%20los%20planes%20del%20gimnasio" target="_blank" class="btn btn-primary">Reservar Pase de Prueba</a>
+                <a href="#precios" class="btn btn-outline">Ver Planes</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros">
+        <div class="container about-grid">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1000&auto=format&fit=crop" alt="Imperium Fitness Center Gym">
+            </div>
+            <div class="about-text">
+                <h2>ENTRENA INTELIGENTE, <br><span style="color: var(--accent);">ENTRENA EN IMPERIUM</span></h2>
+                <p>Nuestra misión es transformar cuerpos y mentes. En <strong>Imperium Fitness Center</strong> no solo te ofrecemos fierros, te brindamos una comunidad deportiva comprometida con el profesionalismo, la limpieza y tu seguridad.</p>
+                <p>Contamos con más de 6 disciplinas, equipos de gama alta y un staff de entrenadores listos para guiarte en cada paso de tu transformación.</p>
+                <ul style="list-style: none; margin-top: 20px; color: var(--text-muted);">
+                    <li>✔️ Máquinas Premium Technogym y Life Fitness</li>
+                    <li>✔️ Parqueo exterior exclusivo</li>
+                    <li>✔️ Snack bar saludable</li>
+                    <li>✔️ Ambiente climatizado</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="zonas" class="services-bg">
+        <div class="container">
+            <h2 class="section-title">Nuestras Instalaciones</h2>
+            <p class="section-subtitle">Todo lo que necesitas en un solo lugar</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏋️‍♂️</div>
+                    <h3>Máquinas y Pesas</h3>
+                    <p>Amplia zona de pesas libres y máquinas de última generación Technogym y Life Fitness para un entrenamiento muscular perfecto.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🥊</div>
+                    <h3>Cuadrilátero y Boxeo</h3>
+                    <p>Área especializada para deportes de contacto, MMA y boxeo. Libera el estrés y mejora tu resistencia cardiovascular.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏃‍♀️</div>
+                    <h3>Zona Cardio</h3>
+                    <p>Cintas, elípticas y bicicletas estáticas de alta tecnología para potenciar tu quema de calorías diarias.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧖‍♂️</div>
+                    <h3>Sauna y Duchas</h3>
+                    <p>Relaja tus músculos después de una sesión intensa en nuestro sauna y disfruta de baños siempre limpios y cómodos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🤸‍♂️</div>
+                    <h3>Imperium Kids</h3>
+                    <p>Un espacio pensado para los más pequeños. Fomentamos el movimiento y la salud desde temprana edad.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚴‍♂️</div>
+                    <h3>Clases Grupales</h3>
+                    <p>Funcional, spinning, tonificación y más. Únete a nuestras clases y entrena con la mejor energía grupal.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="precios">
+        <div class="container">
+            <h2 class="section-title">Planes y Membresías</h2>
+            <p class="section-subtitle">Invierte en tu mejor versión</p>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Pase Diario</h3>
+                    <div class="price">Consultar <span>/día</span></div>
+                    <ul class="pricing-features">
+                        <li>Acceso a todas las máquinas</li>
+                        <li>Uso de duchas y vestidores</li>
+                        <li>Sin contrato</li>
+                        <li>Ideal para visitantes</li>
+                    </ul>
+                    <a href="https://wa.me/59174160936" class="btn btn-outline" target="_blank">Consultar</a>
+                </div>
+
+                <div class="pricing-card popular">
+                    <h3>Plan General</h3>
+                    <div class="price">Mensual</div>
+                    <ul class="pricing-features">
+                        <li>Acceso libre área musculación</li>
+                        <li>Acceso zona cardiovascular</li>
+                        <li>Uso de duchas y vestidores</li>
+                        <li>Soporte de entrenadores de piso</li>
+                    </ul>
+                    <a href="https://wa.me/59174160936" class="btn btn-primary" target="_blank">Suscribirme Ahora</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Plan VIP / Oro</h3>
+                    <div class="price">Mensual</div>
+                    <ul class="pricing-features">
+                        <li>Todos los beneficios del General</li>
+                        <li>Acceso a Sauna</li>
+                        <li>Clases grupales incluidas</li>
+                        <li>Descuentos en el Snack Bar</li>
+                    </ul>
+                    <a href="https://wa.me/59174160936" class="btn btn-outline" target="_blank">Consultar</a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: var(--text-muted); font-size: 0.85rem;">
+                *Promoción exclusiva: ¡Pregunta por nuestro pase de prueba gratis el primer día por WhatsApp!
+            </p>
+        </div>
+    </section>
+
+    <section class="services-bg">
+        <div class="container">
+            <h2 class="section-title">Lo que dicen nuestros atletas</h2>
+            <p class="section-subtitle">Comunidad Imperium</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Excelente gimnasio. Tiene equipamiento muy completo, puras máquinas Technogym. El parqueo y el sauna le dan un plus gigante. Lo recomiendo al 100%."</p>
+                    <p class="testimonial-author">- Miguel Nixon</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"El ambiente es increíble y las clases de boxeo son de otro nivel. Los baños y duchas siempre están impecables, da gusto entrenar aquí."</p>
+                    <p class="testimonial-author">- Atleta Local</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Las instalaciones son modernas y el personal te ayuda si eres nuevo. Me encanta que tengan el área separada para funcionales y el cuadrilátero."</p>
+                    <p class="testimonial-author">- Miembro Activo</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://maps.google.com" target="_blank" class="btn btn-outline">Dejar reseña en Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="container">
+            <h2 class="section-title">Visítanos</h2>
+            <p class="section-subtitle">Únete a la familia Imperium</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div>
+                        <h4>📍 Ubicación</h4>
+                        <p>Av. Beni, entre 4.º y 5.º anillo, calle 7,<br>frente al parque El Bibosi.<br>Santa Cruz de la Sierra, Bolivia.</p>
+                    </div>
+                    <div>
+                        <h4>📱 Teléfonos</h4>
+                        <p>WhatsApp/Llamadas: <a href="https://wa.me/59174160936" style="color: var(--accent);">+591 74160936</a></p>
+                        <p>Información: <a href="tel:+59179017554" style="color: var(--accent);">+591 79017554</a></p>
+                    </div>
+                    <div>
+                        <h4>🕒 Horarios de Atención</h4>
+                        <p><strong>Lunes a Sábado:</strong> 5:00 a.m. – 12:00 a.m.</p>
+                        <p><strong>Domingo:</strong> 10:00 a.m. – 2:00 p.m.</p>
+                        <p style="font-size: 0.8rem; margin-top: 5px; color: #777;">*Horario sujeto a feriados. Consulta con nosotros.</p>
+                    </div>
+                    <div>
+                        <h4>🌐 Redes Sociales</h4>
+                        <p>Instagram: <a href="https://instagram.com/imperium.fitness.center" target="_blank">@imperium.fitness.center</a></p>
+                        <p>TikTok: <a href="https://tiktok.com/@imperiumfitnesscenter" target="_blank">@imperiumfitnesscenter</a></p>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8253.137985744263!2d-63.169776204892905!3d-17.74435744661876!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93f1e980fee5290d%3A0xb9ba494aec2853a0!2sImperium%20Fitness%20Center!5e1!3m2!1ses!2sbo!4v1775525494155!5m2!1ses!2sbo" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Imperium Fitness Center. Todos los derechos reservados. Santa Cruz, Bolivia.</p>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer click en un enlace
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
